@@ -1,0 +1,98 @@
+"""Fail when a plugin could do more than add plain Markdown skills.
+
+People install these plugins into agents that run commands on their machines, so
+everything outside the allowlists below needs a deliberate edit to this file.
+"""
+
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+METADATA_KEYS = {
+    "$schema", "name", "displayName", "version", "description", "author",
+    "homepage", "repository", "license", "keywords", "category", "tags", "source",
+}
+MARKETPLACE_KEYS = {"$schema", "name", "description", "version", "owner", "metadata", "plugins"}
+FRONTMATTER_KEYS = {
+    "name", "description", "license", "argument-hint",
+    "disable-model-invocation", "user-invocable",
+}
+FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$", re.S | re.M)
+DYNAMIC_COMMAND = re.compile(r"!`|^\s*(?:`{3,}|~{3,})\s*!", re.M)
+
+
+def check_text(text):
+    hidden = sorted({f"U+{ord(c):04X}" for c in text if unicodedata.category(c) == "Cf"})
+    if hidden:
+        yield f"invisible characters: {', '.join(hidden)}"
+
+
+def check_markdown(text):
+    if DYNAMIC_COMMAND.search(text):
+        yield "runs a shell command when the skill loads"
+    match = FRONTMATTER.match(text)
+    if not match:
+        if text.lstrip().startswith("---"):
+            yield "frontmatter is malformed"
+        return
+    for number, line in enumerate(match[1].splitlines()):
+        if not line.strip() or (number and line[0] in " \t"):
+            continue
+        key = line.partition(":")[0]
+        if key not in FRONTMATTER_KEYS:
+            yield f"frontmatter key not allowed: {key}"
+
+
+def check_keys(data, allowed):
+    for key in sorted(data.keys() - allowed):
+        yield f"manifest key not allowed: {key}"
+
+
+def check_plugin_file(path, relative):
+    if path.is_symlink():
+        yield "symlinks are not allowed"
+        return
+    is_manifest = relative.parts[1:] == (".claude-plugin", "plugin.json")
+    if path.suffix != ".md" and not is_manifest:
+        yield "only Markdown files and .claude-plugin/plugin.json are allowed"
+        return
+    if path.stat().st_mode & 0o111:
+        yield "file is executable"
+    text = path.read_text(encoding="utf-8")
+    yield from check_text(text)
+    if is_manifest:
+        yield from check_keys(json.loads(text), METADATA_KEYS)
+    else:
+        yield from check_markdown(text)
+
+
+def check_marketplace(root, text):
+    yield from check_text(text)
+    data = json.loads(text)
+    yield from check_keys(data, MARKETPLACE_KEYS)
+    for entry in data["plugins"]:
+        yield from check_keys(entry, METADATA_KEYS)
+        source = entry["source"]
+        if not isinstance(source, str) or not re.fullmatch(r"\./plugins/[a-z0-9-]+", source):
+            yield f"source must be ./plugins/<name>: {source}"
+        elif not (root / source).is_dir():
+            yield f"source does not exist: {source}"
+
+
+def check_repo(root):
+    marketplace = root / ".claude-plugin" / "marketplace.json"
+    for problem in check_marketplace(root, marketplace.read_text(encoding="utf-8")):
+        yield f"{marketplace.relative_to(root)}: {problem}"
+    plugins = root / "plugins"
+    for path in sorted(plugins.rglob("*")):
+        if path.is_symlink() or not path.is_dir():
+            for problem in check_plugin_file(path, path.relative_to(plugins)):
+                yield f"{path.relative_to(root)}: {problem}"
+
+
+if __name__ == "__main__":
+    problems = list(check_repo(Path(sys.argv[1] if len(sys.argv) > 1 else ".")))
+    print("\n".join(problems) or "All plugins contain only plain Markdown skills.")
+    sys.exit(bool(problems))
