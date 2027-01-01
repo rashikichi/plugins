@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
-const skill = new URL('../skills/software-architect/', import.meta.url).pathname
+const skill = new URL('../../plugins/software-architect/skills/software-architect/', import.meta.url).pathname
 const source = readFileSync(join(skill, 'workflows/decide.js'), 'utf8').replace('export const meta', 'const meta')
 const AsyncFunction = (async () => {}).constructor
 const workflow = new AsyncFunction('args', 'agent', 'parallel', 'phase', 'log', source)

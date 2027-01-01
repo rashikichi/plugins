@@ -61,9 +61,9 @@ If you installed it with `gh skill`, the name has no prefix: `/software-architec
 
 ## Test
 
-Run both from `plugins/software-architect`:
+Run both from the repository root:
 
 ```bash
-python3 -m unittest discover -s tests
-node --test tests/decide.test.mjs
+python3 -m unittest discover -s tests/software-architect
+node --test tests/software-architect/decide.test.mjs
 ```
