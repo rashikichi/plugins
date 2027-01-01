@@ -1,0 +1,15 @@
+{
+  "name": "rashikichi-plugins",
+  "description": "Skill plugins for Claude Code and other coding agents.",
+  "owner": {
+    "name": "rashikichi",
+    "url": "https://github.com/rashikichi"
+  },
+  "plugins": [
+    {
+      "name": "first-principles",
+      "source": "./plugins/first-principles",
+      "category": "productivity"
+    }
+  ]
+}
