@@ -57,7 +57,7 @@ Use one method per agent. Installing both ways gives you two copies of the same 
    gh skill publish --dry-run
    ```
 
-Every pull request must pass the [security checks](.github/workflows/security.yml). They reject secrets, and any plugin content other than plain Markdown skills. See [SECURITY.md](SECURITY.md).
+Every pull request must pass the [security checks](.github/workflows/security.yml). They reject secrets, and any plugin content other than plain Markdown skills and approved code files. See [SECURITY.md](SECURITY.md).
 
 ## Release a change
 
