@@ -49,7 +49,8 @@ jobs:
         run: python3 .github/scripts/check_plugins.py
       - name: Validate the marketplace and each plugin
         run: |
-          npm install --global @anthropic-ai/claude-code@2.1.358
+          npm ci --prefix .github/tools
+          PATH="$PWD/.github/tools/node_modules/.bin:$PATH"
           claude plugin validate . --strict
           for plugin in plugins/*/; do claude plugin validate "$plugin" --strict; done
 
