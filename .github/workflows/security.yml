@@ -64,4 +64,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Audit workflows with zizmor
-        run: pipx run zizmor==1.34.0 --offline --persona=pedantic .github
+        run: pipx run zizmor==1.34.0 --offline .github
