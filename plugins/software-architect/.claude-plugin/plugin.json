@@ -1,0 +1,13 @@
+{
+  "name": "software-architect",
+  "displayName": "Software Architect",
+  "version": "0.1.0",
+  "description": "A software architect that reviews, designs, coaches, and teaches from one set of principles.",
+  "author": {
+    "name": "rashikichi",
+    "url": "https://github.com/rashikichi"
+  },
+  "homepage": "https://github.com/rashikichi/plugins/tree/main/plugins/software-architect",
+  "repository": "https://github.com/rashikichi/plugins",
+  "keywords": ["software-architecture", "system-design", "architecture-review", "adr", "coaching", "teaching"]
+}
