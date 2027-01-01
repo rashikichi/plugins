@@ -12,4 +12,11 @@ Only the latest version on `main` gets fixes.
 
 ## What the plugins can do
 
-Plugins here contain only Markdown skills and a manifest. They have no hooks, MCP servers, or executables, and no commands that run when a skill loads. [A check](.github/scripts/check_plugins.py) enforces this on every pull request.
+Plugins here contain Markdown skills and a manifest. They have no hooks or MCP servers, and no commands that run when a skill loads.
+
+`software-architect` is the only plugin that also contains code:
+
+- [`decide.js`](plugins/software-architect/skills/software-architect/workflows/decide.js) is a dynamic workflow. It starts up to nine agents, which follow your permission settings.
+- [`check_decision.py`](plugins/software-architect/skills/software-architect/scripts/check_decision.py) reads a decision record and the files that it cites. With `--run`, it also runs the shell commands in that record, so read them first.
+
+[A check](.github/scripts/check_plugins.py) enforces this on every pull request. It pins both files by SHA-256, so any edit to them fails until someone reviews it and updates the hash.

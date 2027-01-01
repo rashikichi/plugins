@@ -1,9 +1,10 @@
-"""Fail when a plugin could do more than add plain Markdown skills.
+"""Fail when a plugin could do more than add plain Markdown skills and reviewed code.
 
 People install these plugins into agents that run commands on their machines, so
 everything outside the allowlists below needs a deliberate edit to this file.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -19,6 +20,15 @@ FRONTMATTER_KEYS = {
     "name", "description", "license", "argument-hint",
     "disable-model-invocation", "user-invocable",
 }
+# Code that the repository owner approved, by path under plugins/ and SHA-256.
+# Any edit to one of these files needs a new review and a new hash here.
+APPROVED_CODE = {
+    "software-architect/skills/software-architect/scripts/check_decision.py":
+        "d9ef9a593a60873fc2359273e90d438e9a6a15e9baddb232c1e1aa882f39fc40",
+    "software-architect/skills/software-architect/workflows/decide.js":
+        "2230792eb49899080082de84d1f3ce434cc26642b2387879970f28036133a5d5",
+}
+APPROVED_WORKFLOWS = {"software-architect": "./skills/software-architect/workflows/"}
 FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$", re.S | re.M)
 DYNAMIC_COMMAND = re.compile(r"!`|^\s*(?:`{3,}|~{3,})\s*!", re.M)
 
@@ -55,7 +65,11 @@ def check_plugin_file(path, relative):
         yield "symlinks are not allowed"
         return
     is_manifest = relative.parts[1:] == (".claude-plugin", "plugin.json")
-    if path.suffix != ".md" and not is_manifest:
+    approved_hash = APPROVED_CODE.get(relative.as_posix())
+    if approved_hash:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != approved_hash:
+            yield "content differs from the approved code"
+    elif path.suffix != ".md" and not is_manifest:
         yield "only Markdown files and .claude-plugin/plugin.json are allowed"
         return
     if path.stat().st_mode & 0o111:
@@ -63,8 +77,12 @@ def check_plugin_file(path, relative):
     text = path.read_text(encoding="utf-8")
     yield from check_text(text)
     if is_manifest:
-        yield from check_keys(json.loads(text), METADATA_KEYS)
-    else:
+        data = json.loads(text)
+        approved_workflows = APPROVED_WORKFLOWS.get(relative.parts[0])
+        if approved_workflows and data.get("workflows") == approved_workflows:
+            del data["workflows"]
+        yield from check_keys(data, METADATA_KEYS)
+    elif not approved_hash:
         yield from check_markdown(text)
 
 
@@ -94,5 +112,5 @@ def check_repo(root):
 
 if __name__ == "__main__":
     problems = list(check_repo(Path(sys.argv[1] if len(sys.argv) > 1 else ".")))
-    print("\n".join(problems) or "All plugins contain only plain Markdown skills.")
+    print("\n".join(problems) or "All plugins contain only plain Markdown skills and approved code.")
     sys.exit(bool(problems))

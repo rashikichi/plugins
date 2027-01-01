@@ -7,6 +7,7 @@ Skill plugins for Claude Code and other coding agents. This repository is a Clau
 | Plugin | Skill | What it does |
 |---|---|---|
 | [`first-principles`](plugins/first-principles) | `first-principles-thinking` | Reasons from verified facts instead of convention or analogy |
+| [`software-architect`](plugins/software-architect) | `software-architect` | Reviews, designs, coaches, and teaches as a software architect, and checks its decisions with a script |
 
 ## Install with Claude Code
 
@@ -56,7 +57,7 @@ Use one method per agent. Installing both ways gives you two copies of the same 
    gh skill publish --dry-run
    ```
 
-Every pull request must pass the [security checks](.github/workflows/security.yml). They reject secrets, and any plugin content other than plain Markdown skills. See [SECURITY.md](SECURITY.md).
+Every pull request must pass the [security checks](.github/workflows/security.yml). They reject secrets, and any plugin content other than plain Markdown skills and approved code files. See [SECURITY.md](SECURITY.md).
 
 ## Release a change
 
