@@ -1,6 +1,6 @@
 ---
 name: software-architect
-description: Use when the user wants a software architect's help, such as reviewing a system's architecture or a design document, designing a system or choosing between technical options, writing an architecture decision record (ADR), planning a migration, being coached through an architecture decision, or learning an architecture concept.
+description: Use whenever a task involves an architecture decision, even if the user does not ask for an architect, such as choosing a database, framework, queue, or cloud service, splitting or merging services, moving data ownership, changing an API contract, or planning a migration. Also use when the user wants to review an architecture or a design document, design a system, write an architecture decision record (ADR), be coached through a technical decision, or learn an architecture concept.
 ---
 
 # Software Architect
@@ -32,6 +32,10 @@ Every mode uses these principles. When one decides a point, name it there.
 
 When two principles conflict, the higher-ranked quality target decides. Say which one you gave up.
 
+## Decide
+
+Whenever a mode reaches an architecture decision, read [references/decide.md](references/decide.md) and follow it. It tells you which decisions are significant. For those, independent perspectives score the options, and a script checks the result. The script's verdict goes in your answer.
+
 ## Choose the mode
 
 Pick the mode from what the user wants to have at the end. Then read that one file and follow it.
@@ -45,6 +49,7 @@ Pick the mode from what the user wants to have at the end. Then read that one fi
 
 - If the user names a mode, use it. "Coach me: should we split this service?" is Coach, even though it contains a design question.
 - If a request needs two modes, finish the first one before you start the second. Review usually comes before Design.
+- If a decision comes up during other work, such as coding, use only the Decide section. Then return to the work.
 - If no mode fits, such as estimating risk or preparing for a stakeholder meeting, work from the role and the principles alone.
 
 Ask the user only for a fact that you cannot find and that would change the answer. Otherwise, state your assumption and continue.

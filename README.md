@@ -7,7 +7,7 @@ Skill plugins for Claude Code and other coding agents. This repository is a Clau
 | Plugin | Skill | What it does |
 |---|---|---|
 | [`first-principles`](plugins/first-principles) | `first-principles-thinking` | Reasons from verified facts instead of convention or analogy |
-| [`software-architect`](plugins/software-architect) | `software-architect` | Reviews, designs, coaches, and teaches as a software architect, from one set of principles |
+| [`software-architect`](plugins/software-architect) | `software-architect` | Reviews, designs, coaches, and teaches as a software architect, and checks its decisions with a script |
 
 ## Install with Claude Code
 
