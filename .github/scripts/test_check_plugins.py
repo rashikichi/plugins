@@ -85,6 +85,14 @@ class CheckRepoTest(unittest.TestCase):
         (self.root / "plugins/demo/notes.md").symlink_to("/etc/passwd")
         self.assert_rejected("symlinks are not allowed")
 
+    def test_accepts_renames_only_to_listed_plugins(self):
+        path = self.root / ".claude-plugin/marketplace.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        for renames, accepted in (({"old": "demo"}, True), ({"old": "gone"}, False), ({"demo": "demo"}, False)):
+            with self.subTest(renames):
+                path.write_text(json.dumps({**manifest, "renames": renames}), encoding="utf-8")
+                self.assertEqual(not list(check_repo(self.root)), accepted)
+
     def test_rejects_source_outside_this_repository(self):
         for source in ({"source": "github", "repo": "x/y"}, "./plugins/../x", "./plugins/gone"):
             with self.subTest(source):

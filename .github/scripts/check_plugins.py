@@ -15,7 +15,7 @@ METADATA_KEYS = {
     "$schema", "name", "displayName", "version", "description", "author",
     "homepage", "repository", "license", "keywords", "category", "tags", "source",
 }
-MARKETPLACE_KEYS = {"$schema", "name", "description", "version", "owner", "metadata", "plugins"}
+MARKETPLACE_KEYS = {"$schema", "name", "description", "version", "owner", "metadata", "plugins", "renames"}
 FRONTMATTER_KEYS = {
     "name", "description", "license", "argument-hint",
     "disable-model-invocation", "user-invocable",
@@ -94,6 +94,10 @@ def check_marketplace(root, text):
     yield from check_text(text)
     data = json.loads(text)
     yield from check_keys(data, MARKETPLACE_KEYS)
+    names = {entry["name"] for entry in data["plugins"]}
+    for old, new in data.get("renames", {}).items():
+        if old in names or new not in names:
+            yield f"rename must lead from a retired name to a listed plugin: {old}"
     for entry in data["plugins"]:
         yield from check_keys(entry, METADATA_KEYS)
         source = entry["source"]
