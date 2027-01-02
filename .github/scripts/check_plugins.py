@@ -27,6 +27,10 @@ APPROVED_CODE = {
         "d9ef9a593a60873fc2359273e90d438e9a6a15e9baddb232c1e1aa882f39fc40",
     "software-architect/skills/software-architect/workflows/decide.js":
         "2230792eb49899080082de84d1f3ce434cc26642b2387879970f28036133a5d5",
+    "software-architect/tests/decide.test.mjs":
+        "4757d87a053f57cf64902ca0e8ec92e097dbdbb94f2ad85b0efc5791794ae7fc",
+    "software-architect/tests/test_check_decision.py":
+        "3a2cc12adc7a3ed4ffedb88ddfa8ae64df9ca7d75b3b63e8309f4034078b164a",
 }
 APPROVED_WORKFLOWS = {"software-architect": "./skills/software-architect/workflows/"}
 FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$", re.S | re.M)

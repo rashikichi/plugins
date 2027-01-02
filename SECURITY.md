@@ -18,5 +18,6 @@ Plugins here contain Markdown skills and a manifest. They have no hooks or MCP s
 
 - [`decide.js`](plugins/software-architect/skills/software-architect/workflows/decide.js) is a dynamic workflow. It starts up to nine agents, which follow your permission settings.
 - [`check_decision.py`](plugins/software-architect/skills/software-architect/scripts/check_decision.py) reads a decision record and the files that it cites. With `--run`, it also runs the shell commands in that record, so read them first.
+- [`tests/`](plugins/software-architect/tests) holds the tests of those two files. Nothing in the plugin runs them.
 
-[A check](.github/scripts/check_plugins.py) enforces this on every pull request. It pins both files by SHA-256, so any edit to them fails until someone reviews it and updates the hash.
+[A check](.github/scripts/check_plugins.py) enforces this on every pull request. It pins each code file by SHA-256, so any edit to one fails until someone reviews it and updates the hash.
