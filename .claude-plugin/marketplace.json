@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "first-principles",
-      "source": "./plugins/first-principles",
+      "name": "thinking-principles",
+      "source": "./plugins/thinking-principles",
       "category": "productivity"
     },
     {
@@ -16,5 +16,8 @@
       "source": "./plugins/software-architect",
       "category": "development"
     }
-  ]
+  ],
+  "renames": {
+    "first-principles": "thinking-principles"
+  }
 }

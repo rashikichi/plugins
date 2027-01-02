@@ -1,13 +1,13 @@
 {
-  "name": "first-principles",
-  "displayName": "First Principles",
-  "version": "0.1.0",
-  "description": "Reason from verified facts instead of convention or analogy.",
+  "name": "thinking-principles",
+  "displayName": "Thinking Principles",
+  "version": "0.2.0",
+  "description": "Fourteen thinking frameworks with fixed steps and written results, and a skill that chooses between them.",
   "author": {
     "name": "rashikichi",
     "url": "https://github.com/rashikichi"
   },
-  "homepage": "https://github.com/rashikichi/plugins/tree/main/plugins/first-principles",
+  "homepage": "https://github.com/rashikichi/plugins/tree/main/plugins/thinking-principles",
   "repository": "https://github.com/rashikichi/plugins",
-  "keywords": ["first-principles", "reasoning", "problem-solving", "decision-making"]
+  "keywords": ["first-principles", "systems-thinking", "lanchester-strategy", "mental-models", "reasoning", "problem-solving", "decision-making"]
 }
