@@ -1,7 +1,7 @@
 {
   "name": "software-architect",
   "displayName": "Software Architect",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A software architect that reviews, designs, coaches, and teaches from one set of principles, and checks its decisions with a script.",
   "author": {
     "name": "rashikichi",
