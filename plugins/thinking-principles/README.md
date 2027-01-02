@@ -54,14 +54,3 @@ Or run a skill by name in Claude Code:
 ```
 
 If you installed it with `gh skill`, the name has no prefix: `/inversion-thinking`.
-
-## Upgrade from `first-principles`
-
-This plugin was called `first-principles` before version 0.2.0. Run these in your shell, then restart Claude Code. Your setting moves to the new name:
-
-```bash
-claude plugin marketplace update rashikichi-plugins
-claude plugin install thinking-principles@rashikichi-plugins
-```
-
-The command `/first-principles:first-principles-thinking` is now `/thinking-principles:first-principles-thinking`. Nothing changes if you installed the skill with `gh skill`.
