@@ -2,7 +2,18 @@
 
 Use this procedure for every architecturally significant decision, in every mode. Judgment goes into the scores. A script does the comparison, so the same record always gives the same verdict.
 
-## 1. Decide whether it is significant
+## 1. Collect the facts that this kind of decision needs
+
+Do this first, because the answers can change how hard the decision is to undo. If neither row fits, go to step 2.
+
+| The decision | Find out | Then |
+|---|---|---|
+| Changes something that others call or read: an API, an event, a table, a file format | What callers depend on that nobody promised, such as field order, error text, timing, or extra fields. With enough users, someone relies on every visible behavior (Hyrum's law). Look at real callers, logs, and tests, not only at the documentation | List each behavior that changes and who relies on it. If you cannot see the callers, assume that they rely on it. Offer the old behavior beside the new one until its measured use is zero |
+| Builds, buys, or adopts a component | How mature each component is, as in a Wardley map: new and uncertain, built by a few, sold as a product, or a commodity. Also, whether customers choose you because of it | Build what is new and sets you apart. Buy or rent what is a product or a commodity. If you recommend the opposite, name the constraint that forces it |
+
+Put the results in `context` when you start the evaluation.
+
+## 2. Decide whether it is significant
 
 A decision is significant if at least one answer is yes:
 
@@ -13,7 +24,7 @@ A decision is significant if at least one answer is yes:
 
 If every answer is no, recommend the standard solution in one or two sentences, name its cost, and stop here.
 
-## 2. Evaluate from several perspectives
+## 3. Evaluate from several perspectives
 
 Use the first of these that the session offers. Tell the user which one you used.
 
@@ -29,7 +40,7 @@ Use the first of these that the session offers. Tell the user which one you used
 
 If the result's `lost` list names a judge, say so. If `missed` names something that matters, add it to `args` and run again.
 
-## 3. Complete the record
+## 4. Complete the record
 
 Save the record as `docs/decisions/<topic>.json`, or beside the repository's existing ADRs. If you may not write to the repository, use a temporary folder. Keep the judges' scores as they are. If a score is wrong, replace its evidence with something better, and change the score only to match that evidence. Then add these fields:
 
@@ -41,7 +52,7 @@ Save the record as `docs/decisions/<topic>.json`, or beside the repository's exi
 | `reopenWhen` | A list of events. At least one has a number |
 | `override` | Only when the user picks an option that does not have the highest total: their reason |
 
-## 4. Check it with the script
+## 5. Check it with the script
 
 Run this from the repository root, with the absolute path of [../scripts/check_decision.py](../scripts/check_decision.py):
 
@@ -71,7 +82,7 @@ If you cannot run Python, say that the decision is unchecked. Do not work out th
 
 When the system that the decision describes is implemented, run the script with `--run`. Before that, the command checks prove nothing. This mode also runs the command checks in the record, and it fails if one of them fails. Read the commands first. The team can run the same line in CI.
 
-## 5. Report it
+## 6. Report it
 
 Give the verdict line, the score table, what the choice gives up, and every open item from the script's output. Copy the numbers. Do not restate them from memory.
 

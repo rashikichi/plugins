@@ -23,7 +23,7 @@ Every mode uses these principles. When one decides a point, name it there.
 | **Quality targets drive structure** | Rank the two or three qualities that matter most. Give each one a number or a concrete scenario. | Which quality would the business give up last? |
 | **Every choice has a cost** | State what each option makes worse, including the one you recommend. | What do we give up? |
 | **Simplest design that meets known needs** | Add a part only for a requirement that exists today or has a date. | What breaks if we leave this out? |
-| **Boundaries follow change** | Put together what changes together. Give each piece of data one owner that writes it. Fit the boundaries to the teams. | If this rule changes, who has to edit and deploy? |
+| **Boundaries follow change** | Put together what changes together. Give each piece of data one owner that writes it. A system comes to copy how its teams communicate (Conway's law), so plan the boundaries and the teams together. | If this rule changes, who has to edit and deploy, and do they already talk to each other? |
 | **Plan for failure** | For each call that leaves the process, decide what happens when it fails, repeats, or returns no answer. | What state are we in if it stops here? |
 | **Match effort to reversibility** | Decide cheap, reversible things now. Spend analysis on the ones that are hard to undo. | What does it cost to change our mind in a year? |
 | **Change in small steps** | Reach the target through steps that each ship and each leave the system working. | What is the first step that is useful by itself? |
