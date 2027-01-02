@@ -4,9 +4,9 @@ Skill plugins for Claude Code and other coding agents. This repository is a Clau
 
 ## Plugins
 
-| Plugin | Skill | What it does |
+| Plugin | Skills | What it does |
 |---|---|---|
-| [`first-principles`](plugins/first-principles) | `first-principles-thinking` | Reasons from verified facts instead of convention or analogy |
+| [`thinking-principles`](plugins/thinking-principles) | 14 frameworks and `choose-thinking-framework` | Works through a problem with a fixed thinking framework, such as first principles, systems thinking, or Lanchester strategy |
 | [`software-architect`](plugins/software-architect) | `software-architect` | Reviews, designs, coaches, and teaches as a software architect, and checks its decisions with a script |
 
 ## Install with Claude Code
@@ -15,14 +15,14 @@ Add the marketplace once, then install a plugin:
 
 ```text
 /plugin marketplace add rashikichi/plugins
-/plugin install first-principles@rashikichi-plugins
+/plugin install thinking-principles@rashikichi-plugins
 ```
 
 To get a later version, run these in your shell, then restart Claude Code:
 
 ```bash
 claude plugin marketplace update rashikichi-plugins
-claude plugin update first-principles@rashikichi-plugins
+claude plugin update thinking-principles@rashikichi-plugins
 ```
 
 ## Install with GitHub CLI
